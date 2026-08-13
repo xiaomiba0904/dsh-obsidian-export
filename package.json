@@ -1,0 +1,40 @@
+{
+  "name": "dsh-obsidian-export",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (DSH) plugin: export conversations to an Obsidian vault, plus read/search/list/tags/backlinks tools and automatic vault discovery.",
+  "type": "module",
+  "main": "src/index.js",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "obsidian",
+    "vault",
+    "export",
+    "markdown",
+    "dsh"
+  ],
+  "exports": {
+    ".": {
+      "default": "./src/index.js"
+    },
+    "./engine": {
+      "default": "./src/engine.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@deepseek-ai/dsh-session-persistence": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-fs": "^0.1.0-rc.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

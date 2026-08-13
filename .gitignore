@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# DSH / profile artifacts
+.dsh/
+profiles/
+
+# Build output
+lib/
+dist/
+build/
+*.tsbuildinfo
+
+# Obsidian vault state (if a vault is committed beside this plugin)
+.obsidian/
+.dsh-obsidian/
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Env / secrets
+.env
+.env.*
+*.local

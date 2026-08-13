@@ -1,0 +1,27 @@
+# dsh-obsidian-export bundle patch.
+#
+# Mounts a model-facing Obsidian toolset: `obsidian_export` (export a DSH
+# conversation to the vault with dedupe / create / skip / update / overwrite),
+# plus `obsidian_read` / `obsidian_search` / `obsidian_list` / `obsidian_tags` /
+# `obsidian_backlinks` and `vault_discover`. Sessions come from the persistence
+# seam (ctx.sessionPersistence); vault files go through ctx.fs.
+#
+# The row references the plugin by its package name — installed into the
+# profile's node_modules by `dsh plugin`, so it resolves like any in-box row.
+
+- insert:
+    - id: obsidian-export-tool
+      name: 'dsh-obsidian-export'
+      inject: [tools, sessionPersistence]
+      config:
+        # Default vault directory; the model may override per call via `vaultDir`.
+        # Leave '' to rely on `vault_discover` (which scans `discoverRoots`).
+        vaultDir: ''
+        # Default mode when the model omits it: auto = create if new, skip if
+        # unchanged, update if changed.
+        defaultMode: auto
+        # Base directories `vault_discover` scans for `.obsidian/` vault roots.
+        # Add folders that (may) contain Obsidian vaults so the model can find
+        # your vault without being told the exact path.
+        discoverRoots:
+          - /Users/gehanbin/Work/obsidian-data
