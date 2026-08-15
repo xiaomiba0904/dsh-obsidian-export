@@ -66,14 +66,21 @@ function describe(config) {
 }
 
 function toFs(ctx) {
-  // engine.js uses node:fs/promises-style helpers; map them onto ctx.fs seam.
+  // @deepseek-ai/dsh-fs@0.1.0-rc.6 exposes a target-based seam: readBytes /
+  // writeText take a RESOLVED FsTarget (ctx.fs.resolve), not a string path,
+  // and there is no mkdir method. writeText creates missing parent
+  // directories, so the engine's mkdir calls can be no-ops.
+  // Adapt the engine's node:fs/promises-style surface onto that seam.
+  const resolvePath = (p) => ctx.fs.resolve(p);
   return {
-    mkdir: (p, opts) => ctx.fs.mkdir(p, opts),
-    readFile: async (p, enc) => {
-      const buf = await ctx.fs.readBytes(p);
+    mkdir: async () => {}, // writeText creates parents; nothing to do
+    readFile: async (p) => {
+      const buf = await ctx.fs.readBytes(await resolvePath(p));
       return buf.toString('utf8');
     },
-    writeFile: (p, data, enc) => ctx.fs.writeText(p, String(data)),
+    writeFile: async (p, data) => {
+      await ctx.fs.writeText(await resolvePath(p), String(data));
+    },
   };
 }
 
@@ -284,7 +291,7 @@ function currentSessionId() {
 async function readRawFile(ctx, path) {
   // Handle .zstd decompression when present.
   const maxBytes = 512 * 1024 * 1024;
-  const bytes = await ctx.fs.readBytes(path, undefined, maxBytes);
+  const bytes = await ctx.fs.readBytes(await ctx.fs.resolve(path), undefined, maxBytes);
   if (path.endsWith('.zstd')) {
     return decodeZstd(bytes);
   }
