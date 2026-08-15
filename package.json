@@ -23,7 +23,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "src/"
+    "src/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
   ],
   "license": "MIT",
   "peerDependencies": {
